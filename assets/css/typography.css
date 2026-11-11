@@ -1,0 +1,100 @@
+/*
+ * Typography
+ */
+
+@font-face {
+  font-display: swap;
+  font-family: "Afacad Flux";
+  font-weight: 400;
+  font-style: normal;
+  src: url("assets/fonts/afacad-flux-v4-latin-700.woff2") format("woff2"); 
+}
+
+
+@font-face {
+  font-display: swap;
+  font-family: "Afacad Flux";
+  font-weight: 600;
+  font-style: normal;
+  src: url("assets/fonts/afacad-flux-v4-latin-600.woff2") format("woff2"); 
+}
+
+
+@font-face {
+  font-display: swap;
+  font-family: "Afacad Flux";
+  font-weight: 700;
+  font-style: normal;
+  src: url("assets/fonts/afacad-flux-v4-latin-regular.woff2") format("woff2"); 
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--theme-font);
+}
+
+h1{
+  font-weight: 700;
+  line-height: 120pt;
+  font-size: 72pt;
+  color: #FFFFFF;
+
+}
+
+h2{
+  font-weight: 700;
+  line-height: 120pt;
+  font-size: 72pt;
+  color: #FFFFFF;
+}
+
+h3
+{
+  font-weight: 400;
+  line-height: var(--theme-line-height-heading);
+}
+
+h4{
+  font-weight: 600;
+  line-height: var(--theme-line-height-heading);
+}
+
+h5{
+  font-weight: 400;
+  line-height: var(--theme-line-height-heading);
+}
+
+h6 {
+  font-weight: 400;
+  line-height: var(--theme-line-height-heading);
+}
+
+
+a,
+a:hover,
+a:focus,
+a:active {
+  color: inherit;
+  text-decoration: none;
+}
+
+.intro-kicker {
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.intro-title {
+  line-height: 1.1;
+}
+
+.intro-text {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+

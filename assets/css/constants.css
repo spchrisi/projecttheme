@@ -1,0 +1,27 @@
+/*
+ * Constants
+ *
+ * Keep colors and reusable theme values here.
+ */
+:root {
+  --theme-color-primary: #363C68;
+  --theme-color-secondary: #F2E7CF;
+  --theme-color-secondary: #E6BA35;
+  --theme-color-primary: #EC221F;
+  --theme-color-body: #FFFFFF;
+  --theme-color-tertiary: #0C0C0D;
+
+  --theme-transition: all 0.3s ease-in-out;
+
+  --theme-font: "Afacad Flux", sans-serif;
+
+  
+
+  --theme-font-size-base: 1rem;
+  --theme-line-height-titlepage: 1.2;
+  --theme-line-height-heading: 1.2;
+  --theme-line-height-subheading: 1.2;
+  --theme-line-height-body: 1.2;
+
+
+}
