@@ -28,6 +28,10 @@ include( 'configure/shortcodes.php' );
 
 include( 'configure/acf.php' );
 
+// ABOVE / BELOW (header overlay, footer & social settings)
+
+include( 'configure/above-below.php' );
+
 // PLUGIN SETUP
 
 include( 'configure/plugins.php' );

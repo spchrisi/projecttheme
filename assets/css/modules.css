@@ -1,0 +1,332 @@
+/*
+ * ABOVE / BELOW – page modules
+ * One block per ACF layout (template-parts/flex/layout-*.php).
+ */
+
+/* Shared ------------------------------------------------------------ */
+
+.ab-section {
+  padding-top: var(--ab-section-gap);
+}
+
+.ab-wrap {
+  max-width: var(--ab-max);
+  margin-inline: auto;
+  padding-inline: var(--ab-gutter);
+}
+
+.rte p:last-child {
+  margin-bottom: 0;
+}
+
+/* Page title (ABOVE / BELOW / PEOPLE) -------------------------------- */
+
+.page_title.ab-section {
+  padding-top: 3rem;
+}
+
+.page-title__title {
+  margin: 0 0 0.5rem;
+  color: var(--ab-navy);
+  font-size: var(--fs-title-page);
+}
+
+.page-title__subtitle {
+  margin: 0;
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 768px) {
+  .page-title__title {
+    font-size: var(--fs-title-hero);
+  }
+
+  .page-title__subtitle {
+    font-size: var(--fs-subheading);
+  }
+}
+
+/* Image row – 3 images with headings, slider on mobile -------------- */
+
+.image-row__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* bleed to the screen edge on mobile */
+  margin-inline: calc(var(--ab-gutter) * -1);
+  padding-inline: var(--ab-gutter);
+  scroll-padding-inline: var(--ab-gutter);
+}
+
+.image-row__list::-webkit-scrollbar {
+  display: none;
+}
+
+.image-row__item {
+  scroll-snap-align: center;
+}
+
+.image-row__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--ab-navy);
+}
+
+.image-row__title {
+  margin: 0;
+  font-size: var(--fs-subheading);
+}
+
+a.image-row__card:hover .image-row__title {
+  text-decoration: underline;
+}
+
+.image-row__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 426 / 464;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .image-row__list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.875rem;                           /* 30px */
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .image-row__card {
+    gap: 2rem;
+  }
+
+  .image-row__title {
+    font-size: var(--fs-heading);
+  }
+}
+
+/* Full image ------------------------------------------------------- */
+
+.full-image {
+  margin: 0;
+}
+
+.full-image__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 375 / 546;
+  object-fit: cover;
+}
+
+.full-image__caption {
+  padding-top: 0.75rem;
+  color: var(--ab-gray-500);
+}
+
+@media (min-width: 768px) {
+  .full-image__img {
+    aspect-ratio: 1439 / 962;
+    max-height: 62rem;
+  }
+}
+
+/* Feature – image + yellow headline & text ------------------------- */
+
+div.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: var(--ab-max);
+  margin-inline: auto;
+}
+
+.feature__media {
+  padding-inline: var(--ab-gutter);
+}
+
+.feature__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 332 / 349;
+  object-fit: cover;
+}
+
+.feature__content {
+  padding-inline: var(--ab-gutter);
+}
+
+.feature__headline {
+  margin: 0 0 1rem;
+  font-size: var(--fs-title-page);
+}
+
+.feature__text {
+  font-size: var(--fs-body);
+}
+
+@media (min-width: 768px) {
+  div.feature {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0;
+    min-height: 43.5rem;                     /* 697px */
+  }
+
+  div.feature--image-right {
+    flex-direction: row-reverse;
+  }
+
+  .feature__media {
+    flex: 0 0 46%;
+    align-self: stretch;
+    padding: 0;
+  }
+
+  .feature__image {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .feature__content {
+    flex: 1;
+    max-width: 36rem;
+    padding: 2.5rem 3.125rem 2.5rem 5.625rem;
+  }
+
+  .feature__text {
+    font-size: var(--fs-subheading);
+  }
+}
+
+/* Statement – big yellow headline + text ---------------------------- */
+
+div.statement {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.statement__headline {
+  margin: 0;
+  font-size: var(--fs-title-page);
+}
+
+.statement__text {
+  align-self: flex-end;
+  max-width: 18rem;
+  font-size: var(--fs-subheading);
+  line-height: var(--theme-line-height-subheading);
+}
+
+@media (min-width: 768px) {
+  div.statement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: end;
+    min-height: 22rem;                       /* 355px */
+    padding-block: 2.5rem;
+  }
+
+  .statement__headline {
+    align-self: start;
+    font-size: var(--fs-title-hero);
+    padding-left: 2.5rem;
+  }
+
+  .statement__text {
+    align-self: end;
+    max-width: 36rem;
+    font-size: var(--fs-heading);
+    font-weight: 600;
+    line-height: var(--theme-line-height-heading);
+  }
+}
+
+/* Mosaic – 4-column grid of image / text / red accent tiles ---------- */
+
+div.mosaic {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-inline: var(--ab-gutter);
+}
+
+.mosaic__tile {
+  position: relative;
+  aspect-ratio: 332 / 349;
+  overflow: hidden;
+}
+
+.mosaic__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mosaic__tile--text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  aspect-ratio: auto;                        /* mobile: only as tall as the text */
+  padding: 2rem 0;
+  background: var(--ab-white);
+}
+
+.mosaic__tile--text .mosaic__text {
+  max-width: 16rem;
+  margin: 0;
+  font-size: var(--fs-subheading);
+  line-height: var(--theme-line-height-subheading);
+}
+
+.mosaic__tile--accent {
+  padding: 2.5rem;
+  background: var(--ab-red);
+  color: var(--ab-white);
+}
+
+.mosaic__tile--accent .mosaic__text {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+/* Empty tiles only exist to create white space in the desktop grid */
+.mosaic__tile--empty {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  div.mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: var(--ab-max);
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .mosaic__tile {
+    aspect-ratio: 360 / 349;
+  }
+
+  .mosaic__tile--empty {
+    display: block;
+  }
+
+  .mosaic__tile--text {
+    aspect-ratio: 360 / 349;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 2.5rem;
+  }
+}

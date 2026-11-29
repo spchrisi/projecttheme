@@ -8,13 +8,30 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
   return;
 }
 
+// ABOVE / BELOW Module: eigene Breite & Abstände (siehe assets/css/modules.css)
+$ab_modules = ['page_title', 'image_row', 'full_image', 'feature', 'statement', 'mosaic'];
+
 while (have_rows('page_modules')) : the_row();
 
-  // Section-Optionen 
+  $layout       = get_row_layout();
+  $is_ab_module = in_array($layout, $ab_modules, true);
+
+  // Standardwerte je Modul
+  $default_container = 'container-lg';
+  $default_padding   = 'py-5';
+  if ($layout === 'hero') {
+    $default_container = 'none';
+    $default_padding   = 'p-0';
+  } elseif ($is_ab_module) {
+    $default_container = 'none';
+    $default_padding   = 'ab-section';
+  }
+
+  // Section-Optionen
   $opts = [
-    'name'       => get_row_layout(),
-    'container'  => get_sub_field('container') ?: 'container-lg',
-    'padding_y'  => get_sub_field('padding_y') ?: 'py-5',
+    'name'       => $layout,
+    'container'  => get_sub_field('container') ?: $default_container,
+    'padding_y'  => get_sub_field('padding_y') ?: $default_padding,
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
@@ -33,6 +50,9 @@ while (have_rows('page_modules')) : the_row();
   }
 
   switch (get_row_layout()) {
+    case 'hero':
+      get_template_part('template-parts/flex/layout', 'hero'); break;
+
     case 'intro':
       get_template_part('template-parts/flex/layout', 'intro'); break;
 
@@ -77,6 +97,29 @@ while (have_rows('page_modules')) : the_row();
 
     case 'google_map':
       get_template_part('template-parts/flex/layout', 'google-map'); break;
+   
+    case 'project_highlight':
+      get_template_part('template-parts/flex/layout', 'project-highlight'); break;
+
+    // ABOVE / BELOW Module
+    case 'page_title':
+      get_template_part('template-parts/flex/layout', 'page-title'); break;
+
+    case 'image_row':
+      get_template_part('template-parts/flex/layout', 'image-row'); break;
+
+    case 'full_image':
+      get_template_part('template-parts/flex/layout', 'full-image'); break;
+
+    case 'feature':
+      get_template_part('template-parts/flex/layout', 'feature'); break;
+
+    case 'statement':
+      get_template_part('template-parts/flex/layout', 'statement'); break;
+
+    case 'mosaic':
+      get_template_part('template-parts/flex/layout', 'mosaic'); break;
+
   }
 
   if (function_exists('section_close')) {

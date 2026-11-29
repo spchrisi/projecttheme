@@ -61,3 +61,25 @@ den PHP-Dateien dieses Themes.
 
 Für die Beispielseiten sollte unter **Einstellungen > Lesen** eine statische
 Startseite eingerichtet werden.
+
+## ABOVE / BELOW – Module aus dem Figma-Design
+
+Neue Seitenmodule (ACF → Seitenmodule, Kategorie „ABOVE / BELOW"):
+
+| Modul | Datei | Figma-Abschnitt |
+| --- | --- | --- |
+| Hero (bestehend, neu gestaltet) | `layout-hero.php` | HOME „hero" – Text-Feld = Claim-Kärtchen |
+| Seitentitel | `layout-page-title.php` | „Page Title" (ABOVE / BELOW / PEOPLE) |
+| Bildreihe | `layout-image-row.php` | „Hero A/B" – 3 Bilder mit Titel, mobil Slider |
+| Vollbild | `layout-full-image.php` | „Picture cow" / „Man" |
+| Bild + Text | `layout-feature.php` | „Wanderer 2 Spalten" |
+| Statement | `layout-statement.php` | „2 Spalten" |
+| Mosaik | `layout-mosaic.php` | „4 Spalten" (Bild / Text / roter Akzent / leer) |
+
+- Styles: `assets/css/modules.css`, Design-Tokens in `assets/css/constants.css`
+- Header-Pill & Navigation: `header.php`, `header.css`, `menu.css`
+  (aktiver Menüpunkt = gelbe Pill). Beginnt eine Seite mit dem Hero,
+  liegt der Header über dem Bild.
+- Footer: `footer.php`, `footer.css`. „Explore" zeigt das Hauptmenü,
+  „Resources" das Footer-Menü. Social-Links & Footer-Text unter
+  **Design > Customizer > Footer & Social Media**.

@@ -2,19 +2,52 @@
   </div><!-- #content -->
 
   <footer id="colophon" class="site-footer">
-    <div class="footer-content container-lg">
-      <div class="footer-logo">
-        <?php
-        $logo_path = get_template_directory() . '/assets/images/logo.svg';
-        if ( file_exists( $logo_path ) ) :
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <?php get_template_part( 'template-parts/components/logo' ); ?>
+        </div>
+        <?php get_template_part( 'template-parts/components/social-icons' ); ?>
+      </div>
+
+      <div class="footer-columns">
+        <nav class="footer-links" aria-label="<?php esc_attr_e( 'Explore', 'textdomaintomodify' ); ?>">
+          <p class="footer-links__title"><?php esc_html_e( 'Explore', 'textdomaintomodify' ); ?></p>
+          <?php
+          wp_nav_menu(
+            array(
+              'theme_location' => 'menu-main',
+              'menu_id'        => 'menu-footer-explore',
+              'menu_class'     => 'footer-menu',
+              'container'      => false,
+              'depth'          => 1,
+            )
+          );
           ?>
-          <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ); ?>" alt="<?php esc_attr_e( 'Logo', 'textdomaintomodify' ); ?>">
-        <?php endif; ?>
+        </nav>
+
+        <nav class="footer-links" aria-label="<?php esc_attr_e( 'Resources', 'textdomaintomodify' ); ?>">
+          <p class="footer-links__title"><?php esc_html_e( 'Resources', 'textdomaintomodify' ); ?></p>
+          <?php
+          wp_nav_menu(
+            array(
+              'theme_location' => 'menu-footer',
+              'menu_id'        => 'menu-footer',
+              'menu_class'     => 'footer-menu',
+              'container'      => false,
+              'depth'          => 1,
+            )
+          );
+          ?>
+        </nav>
+
+        <div class="footer-text t-body-small">
+          <p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . get_theme_mod( 'projecttheme_footer_copyright', 'ABOVE / BELOW' ) ); ?></p>
+          <p><?php echo esc_html( get_theme_mod( 'projecttheme_footer_note', 'An independent university project exploring Alpine landscapes, culture and everyday life.' ) ); ?></p>
+        </div>
       </div>
-      <?php wp_nav_menu( array( 'theme_location' => 'menu-footer', 'menu_id' => 'menu-footer' ) ); ?>
-      <div class="footer-text">
-        <p> &copy; Tanja Kobler</p>
-      </div>
+
     </div>
   </footer><!-- #colophon -->
 </div><!-- #page -->

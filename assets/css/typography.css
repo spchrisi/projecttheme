@@ -1,5 +1,6 @@
 /*
  * Typography
+ * Font paths are relative to this file (assets/css/) → fonts live in assets/fonts/.
  */
 
 @font-face {
@@ -7,25 +8,23 @@
   font-family: "Afacad Flux";
   font-weight: 400;
   font-style: normal;
-  src: url("assets/fonts/afacad-flux-v4-latin-700.woff2") format("woff2"); 
+  src: url("../fonts/afacad-flux-v4-latin-regular.woff2") format("woff2");
 }
-
 
 @font-face {
   font-display: swap;
   font-family: "Afacad Flux";
   font-weight: 600;
   font-style: normal;
-  src: url("assets/fonts/afacad-flux-v4-latin-600.woff2") format("woff2"); 
+  src: url("../fonts/afacad-flux-v4-latin-600.woff2") format("woff2");
 }
-
 
 @font-face {
   font-display: swap;
   font-family: "Afacad Flux";
   font-weight: 700;
   font-style: normal;
-  src: url("assets/fonts/afacad-flux-v4-latin-regular.woff2") format("woff2"); 
+  src: url("../fonts/afacad-flux-v4-latin-700.woff2") format("woff2");
 }
 
 html,
@@ -35,44 +34,75 @@ body {
   text-rendering: optimizeLegibility;
   -moz-osx-font-smoothing: grayscale;
   font-family: var(--theme-font);
+  font-size: var(--fs-body);
+  line-height: var(--theme-line-height-body);
+  color: var(--ab-black);
 }
 
-h1{
-  font-weight: 700;
-  line-height: 120pt;
-  font-size: 72pt;
-  color: #FFFFFF;
-
-}
-
-h2{
-  font-weight: 700;
-  line-height: 120pt;
-  font-size: 72pt;
-  color: #FFFFFF;
-}
-
-h3
-{
-  font-weight: 400;
-  line-height: var(--theme-line-height-heading);
-}
-
-h4{
-  font-weight: 600;
-  line-height: var(--theme-line-height-heading);
-}
-
-h5{
-  font-weight: 400;
-  line-height: var(--theme-line-height-heading);
-}
-
+h1,
+h2,
+h3,
+h4,
+h5,
 h6 {
-  font-weight: 400;
+  font-family: var(--theme-font);
+  margin-top: 0;
+}
+
+/* Title Hero – 72 / 110% Bold */
+h1,
+.t-title-hero {
+  font-weight: 700;
+  font-size: var(--fs-title-hero);
+  line-height: var(--theme-line-height-titlepage);
+}
+
+/* Title Page – 48 / 110% Bold */
+h2,
+.t-title-page {
+  font-weight: 700;
+  font-size: var(--fs-title-page);
+  line-height: var(--theme-line-height-titlepage);
+}
+
+/* Heading – 24 / 120% SemiBold */
+h3,
+.t-heading {
+  font-weight: 600;
+  font-size: var(--fs-heading);
   line-height: var(--theme-line-height-heading);
 }
 
+/* Subheading – 20 / 120% Regular */
+h4,
+.t-subheading {
+  font-weight: 400;
+  font-size: var(--fs-subheading);
+  line-height: var(--theme-line-height-subheading);
+}
+
+h5,
+h6 {
+  font-weight: 600;
+  font-size: var(--fs-body);
+  line-height: var(--theme-line-height-body);
+}
+
+/* Subtitle – 32 / 120% Regular */
+.t-subtitle {
+  font-weight: 400;
+  font-size: var(--fs-subtitle);
+  line-height: 1.2;
+}
+
+.t-body-small {
+  font-size: var(--fs-body-small);
+  line-height: var(--theme-line-height-body);
+}
+
+.c-navy { color: var(--ab-navy); }
+.c-yellow { color: var(--ab-yellow); }
+.c-white { color: var(--ab-white); }
 
 a,
 a:hover,
@@ -96,5 +126,3 @@ a:active {
   line-height: 1.5;
   margin-bottom: 2rem;
 }
-
-

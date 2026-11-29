@@ -1,39 +1,76 @@
 /*
  * Header
+ * Figma: white pill bar (80px desktop / 60px mobile), 1px light gray contour,
+ * radius 30px, logo left, navigation pills right.
  */
-header {
-  background-color: white;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: var(--ab-white);
+  border: 1px solid var(--ab-gray-300);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  position: relative;
+  z-index: 1000;
+  padding: 1.5rem 0.625rem 0;            /* 24px top, 10px sides (mobile) */
+}
+
+.site-header__bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: fixed;
-  width: 100%;
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  padding: 1rem;
+  max-width: 82.5rem;                     /* 1320px */
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  background-color: var(--ab-white);
+  border: 1px solid var(--ab-gray-300);
+  border-radius: var(--ab-radius-pill);
 }
 
-
-@media (min-width: 767px) {
-  header {
-    position: relative;
-  padding: 2rem 3rem;
-  }
+/* Header floats over the hero image (home page) */
+.has-hero-header .site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .site-title {
   margin: 0;
 }
 
+.site-branding a {
+  display: block;
+  line-height: 0;
+}
+
 .site-logo {
   display: block;
-  width: min(100%, 180px);
+  width: 48px;
   height: auto;
 }
 
-@media (min-width: 767px) {
+@media (min-width: 768px) {
+  .site-header {
+    padding: 2.5rem 3.75rem 0;            /* 40px top, 60px sides */
+  }
+
+  .site-header__bar {
+    height: 80px;
+    padding: 0 2rem;
+  }
+
   .site-logo {
-    width: min(100%, 283px);
+    width: 66px;
   }
 }
