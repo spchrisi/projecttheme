@@ -34,7 +34,7 @@ div.hero {
 
 /* Soft fade into the white page below */
 .hero__overlay {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.55) 75%, #fff 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.6) 72%, #fff 100%);
   z-index: -1;
 }
 
@@ -92,12 +92,25 @@ div.hero {
 }
 
 @media (min-width: 768px) {
+  /* Desktop (Figma HOME): the photo is full width and 1455px tall
+     from the top to the end of the fade. Title + claim sit in the first
+     1010px, the next section slides over the faded lower part. */
   div.hero {
-    min-height: 63rem;                     /* ~1010px desktop */
+    --hero-height: 90.9375rem;             /* 1455px – image incl. fade */
+    --hero-content: 63rem;                 /* 1010px – title + claim area */
+    min-height: var(--hero-height);
   }
 
   .hero__content {
+    min-height: var(--hero-content);
     padding: 25rem 10.5rem 12rem;
+  }
+
+  /* Section after the hero overlaps the faded part of the photo */
+  section.hero + section {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(63rem - 90.9375rem);  /* -445px */
   }
 
   .hero__text {
